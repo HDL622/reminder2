@@ -239,6 +239,7 @@ public class SettingsFragment extends Fragment {
                         categoryList.add(cat);
                         DataHelper.saveCategories(appPrefs, categoryList);
                         loadCategoryManagement();
+                        ((MainActivity) requireActivity()).onCategoryChanged();
                     }
                 }).setNegativeButton("取消", null).create();
         dlg.setOnShowListener(d -> {
@@ -274,6 +275,7 @@ public class SettingsFragment extends Fragment {
                     category.setName(input.getText().toString().trim());
                     DataHelper.saveCategories(appPrefs, categoryList);
                     loadCategoryManagement();
+                    ((MainActivity) requireActivity()).onCategoryChanged();
                 }).setNegativeButton("取消", null).create();
         dlg.setOnShowListener(d -> {
             dlg.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(0xFF4A4340);
@@ -289,6 +291,7 @@ public class SettingsFragment extends Fragment {
             category.setColor(colors[w]);
             DataHelper.saveCategories(appPrefs, categoryList);
             loadCategoryManagement();
+            ((MainActivity) requireActivity()).onCategoryChanged();
         }).show();
     }
 
@@ -298,6 +301,7 @@ public class SettingsFragment extends Fragment {
         for (int i = 0; i < categoryList.size(); i++) categoryList.get(i).setSortOrder(i);
         DataHelper.saveCategories(appPrefs, categoryList);
         loadCategoryManagement();
+        ((MainActivity) requireActivity()).onCategoryChanged();
     }
 
     private void showDeleteConfirmDialog(Category category) {
@@ -314,6 +318,7 @@ public class SettingsFragment extends Fragment {
                     categoryList.remove(category);
                     DataHelper.saveCategories(appPrefs, categoryList);
                     loadCategoryManagement();
+                    ((MainActivity) requireActivity()).onCategoryChanged();
                 }).setNegativeButton("取消", null).create();
         dlg.setOnShowListener(d -> {
             dlg.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(0xFF4A4340);

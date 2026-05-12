@@ -129,6 +129,15 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    public void onCategoryChanged() {
+        if (homeFragment != null) {
+            homeFragment.refreshData();
+        }
+        if (createFragment != null) {
+            createFragment.refreshCategories();
+        }
+    }
+
     private void checkAndRequestPermissions() {
         // Android 13+ 通知权限
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

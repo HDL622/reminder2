@@ -135,6 +135,12 @@ public class CreateFragment extends Fragment {
         }
     }
 
+    public void refreshCategories() {
+        if (appPrefs != null) {
+            loadCategories();
+        }
+    }
+
     private void loadCategories() {
         categoryList = DataHelper.loadCategories(appPrefs);
         createCategoryAdapter.setCategoryList(categoryList);
