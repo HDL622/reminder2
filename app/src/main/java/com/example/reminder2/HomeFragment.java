@@ -187,6 +187,9 @@ public class HomeFragment extends Fragment {
     private void showRenameDialog(Category category) {
         EditText input = new EditText(requireContext());
         input.setText(category.getName());
+        input.setTextColor(0xFF4A4340);
+        input.setHintTextColor(0xFFB5ADA8);
+        input.setBackgroundResource(R.drawable.edittext_bg);
         input.setPadding(32, 32, 32, 32);
         input.setMinHeight(120);
         AlertDialog dlg = new AlertDialog.Builder(requireContext()).setTitle("重命名分类").setView(input)
@@ -406,6 +409,9 @@ public class HomeFragment extends Fragment {
         EditText inputContent = new EditText(requireContext());
         inputContent.setText(r.getContent());
         inputContent.setTextSize(16);
+        inputContent.setTextColor(0xFF4A4340);
+        inputContent.setHintTextColor(0xFFB5ADA8);
+        inputContent.setBackgroundResource(R.drawable.edittext_bg);
         inputContent.setPadding(16, 16, 16, 16);
         layout.addView(inputContent);
 
@@ -662,6 +668,9 @@ public class HomeFragment extends Fragment {
         EditText input = new EditText(requireContext());
         input.setText(r.getNote());
         input.setHint("输入备注...");
+        input.setTextColor(0xFF4A4340);
+        input.setHintTextColor(0xFFB5ADA8);
+        input.setBackgroundResource(R.drawable.edittext_bg);
         input.setPadding(32, 32, 32, 32);
         input.setMinHeight(120);
         new AlertDialog.Builder(requireContext()).setTitle("打卡备注").setView(input)

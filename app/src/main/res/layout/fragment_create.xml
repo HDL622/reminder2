@@ -207,10 +207,10 @@
                             android:layout_height="wrap_content"
                             android:orientation="horizontal">
 
-                            <Button android:id="@+id/buttonRepeatNone" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="仅一次" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" android:stateListAnimator="@null" android:layout_marginEnd="4dp"/>
-                            <Button android:id="@+id/buttonRepeatDaily" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="每天" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" android:stateListAnimator="@null" android:layout_marginEnd="4dp"/>
-                            <Button android:id="@+id/buttonRepeatWorkday" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="工作日" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" android:stateListAnimator="@null" android:layout_marginEnd="4dp"/>
-                            <Button android:id="@+id/buttonRepeatWeekly" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="每周" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" android:stateListAnimator="@null"/>
+                            <Button android:id="@+id/buttonRepeatNone" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="仅一次" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" app:backgroundTint="@null" android:stateListAnimator="@null" android:layout_marginEnd="4dp"/>
+                            <Button android:id="@+id/buttonRepeatDaily" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="每天" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" app:backgroundTint="@null" android:stateListAnimator="@null" android:layout_marginEnd="4dp"/>
+                            <Button android:id="@+id/buttonRepeatWorkday" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="工作日" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" app:backgroundTint="@null" android:stateListAnimator="@null" android:layout_marginEnd="4dp"/>
+                            <Button android:id="@+id/buttonRepeatWeekly" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="每周" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" app:backgroundTint="@null" android:stateListAnimator="@null"/>
 
                         </LinearLayout>
 
@@ -220,9 +220,9 @@
                             android:orientation="horizontal"
                             android:layout_marginTop="4dp">
 
-                            <Button android:id="@+id/buttonRepeatRest" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="休息日" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" android:stateListAnimator="@null" android:layout_marginEnd="4dp"/>
-                            <Button android:id="@+id/buttonRepeatMonthly" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="每月" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" android:stateListAnimator="@null" android:layout_marginEnd="4dp"/>
-                            <Button android:id="@+id/buttonRepeatInterval" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="2" android:text="间隔N天" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" android:stateListAnimator="@null"/>
+                            <Button android:id="@+id/buttonRepeatRest" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="休息日" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" app:backgroundTint="@null" android:stateListAnimator="@null" android:layout_marginEnd="4dp"/>
+                            <Button android:id="@+id/buttonRepeatMonthly" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="每月" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" app:backgroundTint="@null" android:stateListAnimator="@null" android:layout_marginEnd="4dp"/>
+                            <Button android:id="@+id/buttonRepeatInterval" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="2" android:text="间隔N天" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" app:backgroundTint="@null" android:stateListAnimator="@null"/>
 
                         </LinearLayout>
 
@@ -272,9 +272,9 @@
                             android:layout_height="wrap_content"
                             android:orientation="horizontal">
 
-                            <Button android:id="@+id/buttonPriorityHigh" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="紧急" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" android:stateListAnimator="@null" android:layout_marginEnd="4dp"/>
-                            <Button android:id="@+id/buttonPriorityMid" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="普通" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" android:stateListAnimator="@null" android:layout_marginEnd="4dp"/>
-                            <Button android:id="@+id/buttonPriorityLow" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="低" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" android:stateListAnimator="@null"/>
+                            <Button android:id="@+id/buttonPriorityHigh" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="紧急" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" app:backgroundTint="@null" android:stateListAnimator="@null" android:layout_marginEnd="4dp"/>
+                            <Button android:id="@+id/buttonPriorityMid" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="普通" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" app:backgroundTint="@null" android:stateListAnimator="@null" android:layout_marginEnd="4dp"/>
+                            <Button android:id="@+id/buttonPriorityLow" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="低" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" app:backgroundTint="@null" android:stateListAnimator="@null"/>
 
                         </LinearLayout>
 

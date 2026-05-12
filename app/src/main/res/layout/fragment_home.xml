@@ -38,6 +38,7 @@
                 android:textSize="14sp"
                 android:textColor="@color/morandi_text_primary"
                 android:background="@drawable/morandi_button_unselected_bg"
+                app:backgroundTint="@null"
                 android:stateListAnimator="@null"
                 android:paddingStart="20dp"
                 android:paddingEnd="20dp"
@@ -124,6 +125,7 @@
                 android:textSize="12sp"
                 android:textColor="@color/morandi_text_primary"
                 android:background="@drawable/morandi_button_selected_bg"
+                app:backgroundTint="@null"
                 android:layout_marginEnd="8dp"
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"/>

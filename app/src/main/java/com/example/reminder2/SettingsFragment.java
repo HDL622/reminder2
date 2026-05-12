@@ -220,6 +220,9 @@ public class SettingsFragment extends Fragment {
         wrapper.setPadding(32, 48, 32, 32);
         EditText input = new EditText(requireContext());
         input.setHint("输入分类名称");
+        input.setTextColor(0xFF4A4340);
+        input.setHintTextColor(0xFFB5ADA8);
+        input.setBackgroundResource(R.drawable.edittext_bg);
         input.setPadding(24, 24, 24, 24);
         input.setMinHeight(100);
         wrapper.addView(input, new LinearLayout.LayoutParams(
@@ -261,6 +264,9 @@ public class SettingsFragment extends Fragment {
     private void showRenameDialog(Category category) {
         EditText input = new EditText(requireContext());
         input.setText(category.getName());
+        input.setTextColor(0xFF4A4340);
+        input.setHintTextColor(0xFFB5ADA8);
+        input.setBackgroundResource(R.drawable.edittext_bg);
         input.setPadding(32, 32, 32, 32);
         input.setMinHeight(120);
         AlertDialog dlg = new AlertDialog.Builder(requireContext()).setTitle("重命名分类").setView(input)

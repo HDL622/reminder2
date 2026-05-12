@@ -250,6 +250,7 @@
                     android:textSize="14sp"
                     android:textColor="@color/morandi_text_primary"
                     android:background="@drawable/button_outline_bg"
+                    app:backgroundTint="@null"
                     android:gravity="center|start"
                     android:paddingStart="16dp"
                     android:stateListAnimator="@null"
@@ -329,6 +330,7 @@
                         android:textSize="12sp"
                         android:textColor="@color/morandi_accent"
                         android:background="@drawable/button_outline_bg"
+                    app:backgroundTint="@null"
                         android:stateListAnimator="@null"
                         android:paddingStart="16dp"
                         android:paddingEnd="16dp"/>
@@ -374,6 +376,7 @@
                     android:textSize="14sp"
                     android:textColor="@color/morandi_text_primary"
                     android:background="@drawable/button_outline_bg"
+                    app:backgroundTint="@null"
                     android:stateListAnimator="@null"
                     android:layout_marginBottom="8dp"/>
 
@@ -385,6 +388,7 @@
                     android:textSize="14sp"
                     android:textColor="@color/morandi_text_primary"
                     android:background="@drawable/button_outline_bg"
+                    app:backgroundTint="@null"
                     android:stateListAnimator="@null"
                     android:layout_marginBottom="8dp"/>
 
@@ -396,6 +400,7 @@
                     android:textSize="14sp"
                     android:textColor="@color/morandi_text_primary"
                     android:background="@drawable/button_outline_bg"
+                    app:backgroundTint="@null"
                     android:stateListAnimator="@null"/>
 
             </LinearLayout>

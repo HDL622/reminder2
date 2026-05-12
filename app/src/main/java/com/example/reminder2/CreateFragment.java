@@ -127,6 +127,14 @@ public class CreateFragment extends Fragment {
         showStep(0);
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (appPrefs != null) {
+            loadCategories();
+        }
+    }
+
     private void loadCategories() {
         categoryList = DataHelper.loadCategories(appPrefs);
         createCategoryAdapter.setCategoryList(categoryList);
@@ -203,6 +211,9 @@ public class CreateFragment extends Fragment {
         EditText input = new EditText(requireContext());
         input.setHint("输入间隔天数");
         input.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        input.setTextColor(0xFF4A4340);
+        input.setHintTextColor(0xFFB5ADA8);
+        input.setBackgroundResource(R.drawable.edittext_bg);
         input.setPadding(32, 32, 32, 32);
         new AlertDialog.Builder(requireContext())
                 .setTitle("间隔N天重复")
