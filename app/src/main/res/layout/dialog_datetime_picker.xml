@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <!-- 提示文字 -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="请选择提醒日期和时间"
+        android:textSize="14sp"
+        android:textColor="@color/morandi_text_secondary"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- 日期选择器 -->
+    <DatePicker
+        android:id="@+id/datePicker"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:calendarViewShown="false"
+        android:spinnersShown="true"
+        android:layout_marginBottom="12dp"/>
+
+    <!-- 时间选择器 -->
+    <TimePicker
+        android:id="@+id/timePicker"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:timePickerMode="spinner"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- 已选时间预览 -->
+    <TextView
+        android:id="@+id/textPreview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="未选择时间"
+        android:textSize="18sp"
+        android:textColor="@color/morandi_accent"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:padding="14dp"
+        android:background="@drawable/time_display_bg"
+        android:layout_marginBottom="20dp"/>
+
+    <!-- 确认按钮 - 最醒目 -->
+    <Button
+        android:id="@+id/btnConfirm"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="✓ 确认选择此时间"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#4CAF50"
+        android:stateListAnimator="@null"
+        android:layout_marginBottom="10dp"/>
+
+    <!-- 取消按钮 -->
+    <Button
+        android:id="@+id/btnCancel"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:text="取消"
+        android:textSize="14sp"
+        android:textColor="@color/morandi_text_secondary"
+        android:background="@drawable/morandi_button_unselected_bg"
+        android:stateListAnimator="@null"/>
+
+</LinearLayout>
+
+</ScrollView>

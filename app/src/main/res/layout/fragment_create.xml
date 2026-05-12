@@ -1,0 +1,464 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/morandi_bg_primary">
+
+    <!-- Title -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="新建提醒"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="@color/morandi_text_primary"
+        android:paddingStart="20dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="8dp"/>
+
+    <!-- Step indicator -->
+    <com.example.reminder2.StepIndicatorView
+        android:id="@+id/stepIndicator"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="8dp"/>
+
+    <!-- Step content area -->
+    <FrameLayout
+        android:id="@+id/step_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- Step 1: Content + Category -->
+        <ScrollView
+            android:id="@+id/step1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="3dp"
+                    app:cardBackgroundColor="@color/morandi_bg_card">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="待办内容"
+                            android:textSize="12sp"
+                            android:textColor="@color/morandi_text_secondary"
+                            android:layout_marginBottom="8dp"/>
+
+                        <EditText
+                            android:id="@+id/editTextContent"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="输入待办事项..."
+                            android:textSize="18sp"
+                            android:padding="16dp"
+                            android:background="@drawable/edittext_bg"/>
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="3dp"
+                    app:cardBackgroundColor="@color/morandi_bg_card">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="20dp"
+                        android:paddingBottom="20dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="选择分类"
+                            android:textSize="12sp"
+                            android:textColor="@color/morandi_text_secondary"
+                            android:layout_marginBottom="8dp"/>
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/recyclerViewCreateCategories"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:nestedScrollingEnabled="false"
+                            android:clipToPadding="false"
+                            android:paddingEnd="24dp"/>
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Step 2: Time + Repeat -->
+        <ScrollView
+            android:id="@+id/step2"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="3dp"
+                    app:cardBackgroundColor="@color/morandi_bg_card">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="提醒时间"
+                            android:textSize="12sp"
+                            android:textColor="@color/morandi_text_secondary"
+                            android:layout_marginBottom="12dp"/>
+
+                        <Button
+                            android:id="@+id/buttonPickDateTime"
+                            android:layout_width="match_parent"
+                            android:layout_height="50dp"
+                            android:text="选择日期和时间"
+                            android:textSize="15sp"
+                            android:textColor="@color/morandi_text_primary"
+                            android:background="@drawable/button_outline_bg"
+                            android:gravity="center"
+                            android:stateListAnimator="@null"/>
+
+                        <TextView
+                            android:id="@+id/textSelectedTime"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="暂未选择时间"
+                            android:textSize="18sp"
+                            android:textColor="@color/morandi_text_primary"
+                            android:gravity="center"
+                            android:padding="16dp"
+                            android:background="@drawable/time_display_bg"
+                            android:layout_marginTop="12dp"/>
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="3dp"
+                    app:cardBackgroundColor="@color/morandi_bg_card">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="重复规则"
+                            android:textSize="12sp"
+                            android:textColor="@color/morandi_text_secondary"
+                            android:layout_marginBottom="8dp"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <Button android:id="@+id/buttonRepeatNone" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="仅一次" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" android:stateListAnimator="@null" android:layout_marginEnd="4dp"/>
+                            <Button android:id="@+id/buttonRepeatDaily" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="每天" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" android:stateListAnimator="@null" android:layout_marginEnd="4dp"/>
+                            <Button android:id="@+id/buttonRepeatWorkday" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="工作日" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" android:stateListAnimator="@null" android:layout_marginEnd="4dp"/>
+                            <Button android:id="@+id/buttonRepeatWeekly" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="每周" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" android:stateListAnimator="@null"/>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="4dp">
+
+                            <Button android:id="@+id/buttonRepeatRest" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="休息日" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" android:stateListAnimator="@null" android:layout_marginEnd="4dp"/>
+                            <Button android:id="@+id/buttonRepeatMonthly" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="每月" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" android:stateListAnimator="@null" android:layout_marginEnd="4dp"/>
+                            <Button android:id="@+id/buttonRepeatInterval" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="2" android:text="间隔N天" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" android:stateListAnimator="@null"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Step 3: Priority + Advance -->
+        <ScrollView
+            android:id="@+id/step3"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="3dp"
+                    app:cardBackgroundColor="@color/morandi_bg_card">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="优先级"
+                            android:textSize="12sp"
+                            android:textColor="@color/morandi_text_secondary"
+                            android:layout_marginBottom="8dp"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <Button android:id="@+id/buttonPriorityHigh" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="紧急" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" android:stateListAnimator="@null" android:layout_marginEnd="4dp"/>
+                            <Button android:id="@+id/buttonPriorityMid" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="普通" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" android:stateListAnimator="@null" android:layout_marginEnd="4dp"/>
+                            <Button android:id="@+id/buttonPriorityLow" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="低" android:textSize="11sp" android:textColor="@color/morandi_unselected_text" android:background="@drawable/morandi_button_unselected_bg" android:stateListAnimator="@null"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="3dp"
+                    app:cardBackgroundColor="@color/morandi_bg_card">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="提前提醒（分钟，0为不提前）"
+                            android:textSize="12sp"
+                            android:textColor="@color/morandi_text_secondary"
+                            android:layout_marginBottom="8dp"/>
+
+                        <EditText
+                            android:id="@+id/editTextAdvance"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="输入提前分钟数，如 5、10、30"
+                            android:textSize="14sp"
+                            android:padding="12dp"
+                            android:inputType="number"
+                            android:background="@drawable/edittext_bg"/>
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Step 4: Ringtone + Confirm -->
+        <ScrollView
+            android:id="@+id/step4"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="3dp"
+                    app:cardBackgroundColor="@color/morandi_bg_card">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="铃声设置"
+                            android:textSize="12sp"
+                            android:textColor="@color/morandi_text_secondary"
+                            android:layout_marginBottom="8dp"/>
+
+                        <Button
+                            android:id="@+id/buttonPickRingtone"
+                            android:layout_width="match_parent"
+                            android:layout_height="50dp"
+                            android:text="选择提醒铃声"
+                            android:textSize="15sp"
+                            android:textColor="@color/morandi_text_primary"
+                            android:background="@drawable/button_outline_bg"
+                            android:gravity="center"
+                            android:stateListAnimator="@null"
+                            android:layout_marginBottom="12dp"/>
+
+                        <CheckBox
+                            android:id="@+id/checkBoxVibrate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="振动"
+                            android:textSize="14sp"
+                            android:textColor="@color/morandi_text_primary"
+                            android:checked="true"/>
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Summary preview -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="3dp"
+                    app:cardBackgroundColor="@color/morandi_bg_card">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="提醒摘要"
+                            android:textSize="12sp"
+                            android:textColor="@color/morandi_text_secondary"
+                            android:layout_marginBottom="8dp"/>
+
+                        <TextView
+                            android:id="@+id/textSummary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textSize="14sp"
+                            android:textColor="@color/morandi_text_primary"
+                            android:lineSpacingExtra="4dp"/>
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <Button
+                    android:id="@+id/buttonConfirm"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:text="确认创建"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:background="@drawable/button_primary_bg"
+                    android:gravity="center"
+                    android:stateListAnimator="@null"
+                    android:elevation="4dp"/>
+
+            </LinearLayout>
+        </ScrollView>
+
+    </FrameLayout>
+
+    <!-- Navigation buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end"
+        android:padding="16dp">
+
+        <Button
+            android:id="@+id/buttonBack"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:text="上一步"
+            android:textSize="14sp"
+            android:textColor="@color/morandi_text_primary"
+            android:background="@drawable/button_outline_bg"
+            android:stateListAnimator="@null"
+            android:layout_marginEnd="12dp"
+            android:visibility="gone"/>
+
+        <Button
+            android:id="@+id/buttonNext"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:text="下一步"
+            android:textSize="14sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="@color/morandi_accent"
+            android:stateListAnimator="@null"/>
+
+    </LinearLayout>
+
+</LinearLayout>

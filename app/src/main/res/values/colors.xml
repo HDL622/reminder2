@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Morandi Core -->
+    <color name="morandi_bg_primary">#F5F0EB</color>
+    <color name="morandi_bg_card">#FFFFFF</color>
+    <color name="morandi_text_primary">#4A4340</color>
+    <color name="morandi_text_secondary">#8C8380</color>
+    <color name="morandi_text_hint">#B5ADA8</color>
+
+    <!-- Accent -->
+    <color name="morandi_accent">#D4956A</color>
+    <color name="morandi_accent_light">#E8C4AA</color>
+    <color name="morandi_accent_dark">#B87A52</color>
+
+    <!-- Status -->
+    <color name="morandi_success">#8EAE8B</color>
+    <color name="morandi_danger">#C48B7C</color>
+    <color name="morandi_warning">#D4A574</color>
+
+    <!-- Priority -->
+    <color name="morandi_priority_high">#C48B7C</color>
+    <color name="morandi_priority_mid">#B5ADA8</color>
+    <color name="morandi_priority_low">#8EAE8B</color>
+
+    <!-- Category colors -->
+    <color name="morandi_cat_1">#9BB5C9</color>
+    <color name="morandi_cat_2">#C4A6B8</color>
+    <color name="morandi_cat_3">#A8C4A0</color>
+    <color name="morandi_cat_4">#D4B896</color>
+    <color name="morandi_cat_5">#B8A9C9</color>
+    <color name="morandi_cat_6">#C9B99B</color>
+    <color name="morandi_cat_7">#A8BCC4</color>
+    <color name="morandi_cat_8">#C4A89B</color>
+
+    <!-- UI elements -->
+    <color name="morandi_divider">#E8E2DC</color>
+    <color name="morandi_outline">#D5CEC8</color>
+    <color name="morandi_selected_bg">#D4956A</color>
+    <color name="morandi_selected_text">#FFFFFF</color>
+    <color name="morandi_unselected_bg">#FFFFFF</color>
+    <color name="morandi_unselected_text">#4A4340</color>
+    <color name="morandi_swipe_complete">#8EAE8B</color>
+    <color name="morandi_swipe_delete">#C48B7C</color>
+</resources>

@@ -1,0 +1,14 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.Reminder2" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/morandi_accent</item>
+        <item name="colorPrimaryVariant">@color/morandi_accent_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/morandi_accent</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:windowBackground">@color/morandi_bg_primary</item>
+        <item name="android:statusBarColor">@color/morandi_bg_primary</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
+    </style>
+
+    <style name="Theme.Reminder2" parent="Base.Theme.Reminder2" />
+</resources>
